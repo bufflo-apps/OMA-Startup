@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-Startup</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="menubar" id="menubar">
+    <div class="menu">
+      <button class="menu-btn" data-menu="file" data-i18n="menuFile">File</button>
+      <div class="menu-list hidden" id="menu-file">
+        <button id="mAdd" data-i18n="addNew">Add new entry…</button>
+        <button id="mRefresh" data-i18n="refresh">Refresh list</button>
+        <button id="mQuit" data-i18n="quit">Quit</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="edit" data-i18n="menuEdit">Edit</button>
+      <div class="menu-list hidden" id="menu-edit">
+        <button id="mSearch" data-i18n="focusSearch">Search…</button>
+        <button id="mClearSel" data-i18n="clearSel">Clear selection</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="tools" data-i18n="menuTools">Tools</button>
+      <div class="menu-list hidden" id="menu-tools">
+        <button id="mSettings" data-i18n="settings">Settings</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="help" data-i18n="menuHelp">Help</button>
+      <div class="menu-list hidden" id="menu-help">
+        <button id="mAbout" data-i18n="about">About</button>
+      </div>
+    </div>
+    <span class="spacer"></span>
+    <span id="sourceBadge" class="badge"></span>
+  </nav>
+  <div id="resultBar" class="result hidden"></div>
+</header>
+
+<main>
+  <section id="listPane">
+    <h2 data-i18n="entries">Starts at login</h2>
+    <div class="chips" id="kindChips"></div>
+    <input id="search" type="search" autocomplete="off">
+    <div class="row wrap">
+      <label class="row"><input type="checkbox" id="onlyEnabled">
+        <span data-i18n="onlyEnabled">Only turned on</span></label>
+      <button id="addBtn" class="primary" data-i18n="addNew">Add new entry…</button>
+      <button id="refreshBtn" data-i18n="refresh">Refresh list</button>
+    </div>
+    <div id="countLine" class="count"></div>
+    <div id="pkgList"></div>
+    <p class="hint" data-i18n="listHint">Click an entry to see it on the right. The switch also asks first: every change shows a preview and needs your confirmation. 🔒 means this app will not turn it off (needed for the login session).</p>
+  </section>
+
+  <section id="detailPane">
+    <h2 data-i18n="selected">Selected entry</h2>
+    <div id="detailEmpty" class="detail-card"><p class="hint" data-i18n="pickOne">Pick an entry from the list.</p></div>
+    <div id="detailCard" class="detail-card hidden">
+      <div class="detail-name" id="dName"></div>
+      <div class="detail-desc" id="dDesc"></div>
+      <div class="kv" id="dKv"></div>
+      <div class="hint" data-i18n="command">Command</div>
+      <div class="cmd" id="dCmd"></div>
+      <div id="dBlocked" class="box blocked hidden"></div>
+      <div id="dWarn" class="box warn hidden"></div>
+      <div id="dReadOnly" class="box warn hidden"></div>
+      <div class="actions">
+        <button id="toggleBtn" class="primary big"></button>
+        <button id="deleteBtn" class="danger-btn big hidden" data-i18n="delete">Delete…</button>
+      </div>
+      <p class="hint" data-i18n="toggleHint">Turning on/off only changes the next login. Nothing is started or stopped right now, and system files are never edited — turning a system entry off creates a small user copy that shadows it.</p>
+    </div>
+
+    <div id="outputCard" class="detail-card hidden">
+      <h2 data-i18n="lastResult">Last change result</h2>
+      <div class="cmd" id="outText"></div>
+    </div>
+  </section>
+</main>
+
+<div id="addPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="addTitle">Add a startup entry</h2>
+    <label class="field"><span data-i18n="addName">Name</span>
+      <input id="addName" type="text" autocomplete="off"></label>
+    <label class="field"><span data-i18n="addCommand">Command to run at login</span>
+      <input id="addCommand" type="text" autocomplete="off" spellcheck="false"></label>
+    <label class="field"><span data-i18n="addComment">Comment (optional)</span>
+      <input id="addComment" type="text" autocomplete="off"></label>
+    <p class="hint" data-i18n="addHint">This only writes a small .desktop file in your autostart folder. The command is not run now; it runs at your next login. You will see the exact file before it is saved.</p>
+    <div class="modal-actions">
+      <button id="addCancel" data-i18n="cancel">Cancel</button>
+      <button id="addPreview" class="primary" data-i18n="preview">Preview…</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirmPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 id="confirmTitle"></h2>
+    <p class="about-text" id="confirmText"></p>
+    <div class="hint" data-i18n="exactChange">Exact change:</div>
+    <div class="cmd" id="confirmExact"></div>
+    <div id="confirmWarn" class="box warn hidden"></div>
+    <label class="row hidden" id="confirmUnderstandRow"><input type="checkbox" id="confirmUnderstand">
+      <span data-i18n="understand">I understand this may affect my login session.</span></label>
+    <div class="modal-actions">
+      <button id="confirmCancel" data-i18n="cancel">Cancel</button>
+      <button id="confirmYes" class="primary"></button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="row"><span data-i18n="theme">Theme</span>
+      <select id="setTheme"></select></label>
+    <label class="row"><span data-i18n="language">Language</span>
+      <select id="setLang"><option value="en">English</option><option value="ko">한국어</option></select></label>
+    <p class="hint" id="dataPath"></p>
+    <div class="modal-actions">
+      <button id="settingsClose" class="primary" data-i18n="saveClose">Save &amp; Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="aboutPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="about">About</h2>
+    <p class="about-text" data-i18n="aboutText">Startup manager for Linux. Lists login autostart entries (~/.config/autostart and /etc/xdg/autostart) and systemd user services. Every change is preview first and needs confirmation; system files are never edited (a user copy shadows them), core session services cannot be turned off here, deletes go to the trash, and nothing is started or stopped right away.</p>
+    <div class="modal-actions">
+      <button id="aboutClose" class="primary" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<footer><span id="status"></span><span class="spacer"></span><span>omastartup-v3 · v0.3.0</span></footer>
+<script src="app.js"></script>
+</body>
+</html>

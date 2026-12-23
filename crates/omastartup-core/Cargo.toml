@@ -1,0 +1,8 @@
+[package]
+name = "omastartup-core"
+version = "0.3.0"
+edition = "2021"
+description = "OMA-Startup core logic (autostart .desktop parsing/toggling, systemd user units, protection rules)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
