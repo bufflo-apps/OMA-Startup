@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v3",
  "display_version": "0.3.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Startup core only (Autoruns-style): login autostart entries merged from ~/.config/autostart over /etc/xdg/autostart (system read-only, user copy shadows it) plus systemd user services that can be enabled/disabled (static/indirect not listed). Search, source filter, only-on filter, command+source on every row. Every change preview first + confirm: user file flips only Hidden/X-GNOME-Autostart-enabled, system entry off writes a Hidden=true user copy (original never touched), systemd uses systemctl --user enable/disable without --now (nothing started/stopped now). Core session services blocked from turning off (dbus, pipewire/wireplumber, portals, keyring, at-spi, dconf, polkit, kwallet), important ones warn + I-understand. Add name+command with exact .desktop preview (not run now), delete own files only to freedesktop trash with preview. Progress/completion/failure notifications, result verified against refreshed list. No root/password, no auto-run. Pastel caramel power icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu, footer omastartup-v2 · v0.2.0.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-Startup",
